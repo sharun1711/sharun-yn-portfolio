@@ -1,0 +1,385 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Never @import a remote URL: web fonts load through a
+ * <link> in the head() of src/routes/__root.tsx and are named in a --font-* token below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Design system: a single always-dark, twilight "anime film" theme. All colors are oklch + spec palette tokens. */
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-thread: var(--thread);
+  --color-glass: var(--glass);
+  --color-nav-glass: var(--nav-glass);
+  --color-obsidian: var(--obsidian);
+  --color-mist: var(--mist);
+  --color-ink: var(--ink);
+  --color-beacon: var(--beacon);
+  --color-aura: var(--aura);
+  --color-silver: var(--silver);
+  --color-twilight-top: var(--twilight-top);
+  --color-twilight-bottom: var(--twilight-bottom);
+  --color-sky-anime: var(--sky-anime);
+  --color-sunset-pink: var(--sunset-pink);
+  --color-golden-orange: var(--golden-orange);
+  --color-twilight-purple: var(--twilight-purple);
+  --color-meteor-glow: var(--meteor-glow);
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.75rem;
+  /* Spec visual palette tokens */
+  --sky-anime: #65b9ed;
+  --deep-blue-anime: #183b70;
+  --cloud-white-anime: #f4f8ff;
+  --sunset-pink: #f49bc0;
+  --golden-orange: #ffb36a;
+  --twilight-purple: #6e65a5;
+  --cosmic-navy: #10162f;
+  --meteor-glow: #c5e8ff;
+
+  /* Core theme tokens */
+  --glass: oklch(0.162 0.028 270);
+  --nav-glass: oklch(0.177 0.034 269.6);
+  --obsidian: oklch(0.172 0.028 270.2);
+  --thread: oklch(0.586 0.222 17.6);
+  --mist: oklch(0.96 0.008 253.9);
+  --ink: oklch(0.27 0.015 265);
+  --beacon: oklch(0.9 0.12 82);
+  --aura: oklch(0.93 0.06 210);
+  --silver: oklch(0.94 0.012 250);
+  --twilight-top: oklch(0.241 0.069 261);
+  --twilight-bottom: oklch(0.686 0.122 251.6);
+
+  --background: oklch(0.162 0.028 270);
+  --foreground: oklch(0.985 0.005 250);
+  --card: var(--glass);
+  --card-foreground: var(--foreground);
+  --popover: var(--obsidian);
+  --popover-foreground: var(--foreground);
+  --primary: var(--thread);
+  --primary-foreground: oklch(0.985 0.005 250);
+  --secondary: oklch(0.26 0.04 268);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.24 0.035 268);
+  --muted-foreground: oklch(0.8 0.025 258);
+  --accent: oklch(0.3 0.045 268);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: var(--foreground);
+  --border: oklch(1 0 0 / 15%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.93 0.06 210);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    background-color: var(--color-background);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Surfaces */
+@utility glass-panel {
+  background-color: color-mix(in oklab, var(--glass) 75%, transparent);
+  backdrop-filter: blur(14px);
+  border: 1px solid oklch(1 0 0 / 16%);
+  box-shadow:
+    0 25px 50px -12px oklch(0 0 0 / 0.55),
+    inset 0 1px 0 oklch(1 0 0 / 0.14);
+}
+@utility nav-glass {
+  background-color: color-mix(in oklab, var(--nav-glass) 65%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid oklch(1 0 0 / 15%);
+}
+@utility text-luminous {
+  text-shadow: 0 2px 24px oklch(0 0 0 / 0.48);
+}
+@utility thread-glow {
+  filter: drop-shadow(0 0 12px color-mix(in oklab, var(--thread) 70%, transparent));
+}
+@utility silver-glow {
+  filter: drop-shadow(0 0 10px oklch(0.9 0.05 230 / 0.8));
+}
+@utility cover-box {
+  /* A 1920x1088 box that always covers the viewport, so overlays stay glued to the artwork. */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, calc(100dvh * 1920 / 1088));
+  aspect-ratio: 1920 / 1088;
+  translate: -50% -50%;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+}
+@utility wipe-mask {
+  mask-image: linear-gradient(
+    to bottom,
+    black calc(var(--wipe, 1) * 140% - 40%),
+    transparent calc(var(--wipe, 1) * 140%)
+  );
+}
+@utility preloader-sky {
+  background: linear-gradient(180deg, var(--twilight-top), var(--twilight-bottom));
+}
+@utility flash-bloom {
+  background: radial-gradient(circle at 50% 50%, oklch(1 0 0) 0%, oklch(1 0 0 / 0.85) 28%, oklch(1 0 0 / 0) 68%);
+}
+@utility beacon-core {
+  background: radial-gradient(circle, oklch(1 0 0) 0%, var(--beacon) 55%, oklch(0.9 0.12 82 / 0) 100%);
+  box-shadow: 0 0 18px 4px color-mix(in oklab, var(--beacon) 70%, transparent);
+}
+@utility star-core {
+  background: radial-gradient(circle, oklch(1 0 0) 0%, var(--aura) 50%, oklch(0.93 0.06 210 / 0) 100%);
+  box-shadow: 0 0 14px 3px color-mix(in oklab, var(--aura) 60%, transparent);
+}
+@utility crossing-lamp {
+  background: radial-gradient(circle, oklch(0.8 0.2 25) 0%, var(--thread) 40%, oklch(0.586 0.222 17.6 / 0) 72%);
+}
+@utility scrim-left {
+  background: linear-gradient(90deg, oklch(0.1 0.03 270 / 0.55) 0%, oklch(0.1 0.03 270 / 0.15) 45%, oklch(0.1 0.03 270 / 0) 70%);
+}
+@utility scrim-bottom {
+  background: linear-gradient(0deg, oklch(0.1 0.03 270 / 0.6) 0%, oklch(0.1 0.03 270 / 0) 55%);
+}
+@utility scrim-soft {
+  background: radial-gradient(ellipse at 50% 50%, oklch(0.1 0.03 270 / 0.35) 0%, oklch(0.1 0.03 270 / 0) 65%);
+}
+
+/* Painted fallbacks shown beneath every scene image or video */
+.scene-fallback {
+  background: var(--sky);
+}
+.scene-hero {
+  --sky: linear-gradient(180deg, #183b70 0%, #65b9ed 48%, #f4f8ff 100%);
+  --paint-cloud: oklch(0.99 0.01 240 / 0.9);
+  --paint-far: oklch(0.62 0.08 245);
+  --paint-near: oklch(0.42 0.08 200);
+}
+.scene-night {
+  --sky: linear-gradient(180deg, #10162f 0%, #183b70 55%, #6e65a5 100%);
+  --paint-cloud: oklch(0.5 0.14 295 / 0.35);
+  --paint-far: oklch(0.2 0.06 275);
+  --paint-near: oklch(0.12 0.04 270);
+}
+.scene-dusk {
+  --sky: linear-gradient(180deg, #6e65a5 0%, #f49bc0 55%, #ffb36a 100%);
+  --paint-cloud: oklch(0.85 0.1 20 / 0.7);
+  --paint-far: oklch(0.5 0.1 310);
+  --paint-near: oklch(0.3 0.06 300);
+}
+.scene-sunset {
+  --sky: linear-gradient(180deg, #6e65a5 0%, #f49bc0 48%, #ffb36a 100%);
+  --paint-cloud: oklch(0.7 0.17 40 / 0.7);
+  --paint-far: oklch(0.4 0.1 320);
+  --paint-near: oklch(0.22 0.05 300);
+}
+.scene-ember {
+  --sky: linear-gradient(180deg, #183b70 0%, #f49bc0 55%, #ffb36a 100%);
+  --paint-cloud: oklch(0.6 0.2 20 / 0.6);
+  --paint-far: oklch(0.32 0.1 330);
+  --paint-near: oklch(0.18 0.05 310);
+}
+.scene-day {
+  --sky: linear-gradient(180deg, #183b70 0%, #65b9ed 52%, #f4f8ff 100%);
+  --paint-cloud: oklch(1 0 0 / 0.92);
+  --paint-far: oklch(0.62 0.1 160);
+  --paint-near: oklch(0.5 0.12 145);
+}
+.scene-sakura {
+  --sky: linear-gradient(180deg, #6e65a5 0%, #f49bc0 55%, #ffb36a 100%);
+  --paint-cloud: oklch(0.88 0.08 350 / 0.7);
+  --paint-far: oklch(0.55 0.08 280);
+  --paint-near: oklch(0.32 0.07 280);
+}
+.scene-twilight {
+  --sky: linear-gradient(180deg, #10162f 0%, #6e65a5 52%, #ffb36a 100%);
+  --paint-cloud: oklch(0.5 0.12 310 / 0.5);
+  --paint-far: oklch(0.25 0.05 280);
+  --paint-near: oklch(0.14 0.03 270);
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+@keyframes crossing-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.05;
+  }
+}
+@keyframes cue-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@keyframes journey-meteor {
+  0% {
+    transform: translate3d(35vw, -30vh, 0) rotate(-28deg) scaleX(0.2);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-45vw, 35vh, 0) rotate(-28deg) scaleX(1.3);
+    opacity: 0;
+  }
+}
+@keyframes cloud-part-left {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-65%, -8%, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+@keyframes cloud-part-right {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(65%, -8%, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@utility animate-ripple {
+  animation: ripple 2.6s ease-out infinite;
+}
+@utility animate-twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+@utility animate-crossing {
+  animation: crossing-blink 1.3s steps(1) infinite;
+}
+@utility animate-cue {
+  animation: cue-drift 2.4s ease-in-out infinite;
+}
+@utility animate-eq {
+  animation: eq-bar 0.9s ease-in-out infinite;
+}
+@utility animate-journey-meteor {
+  animation: journey-meteor 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@utility animate-cloud-left {
+  animation: cloud-part-left 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@utility animate-cloud-right {
+  animation: cloud-part-right 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ripple,
+  .animate-twinkle,
+  .animate-crossing,
+  .animate-cue,
+  .animate-eq,
+  .animate-journey-meteor,
+  .animate-cloud-left,
+  .animate-cloud-right {
+    animation: none;
+  }
+}
+
+@utility scrim-card {
+  background: linear-gradient(0deg, oklch(0.1 0.03 270 / 0.88) 0%, oklch(0.1 0.03 270 / 0.25) 45%, oklch(0.1 0.03 270 / 0) 70%);
+}
