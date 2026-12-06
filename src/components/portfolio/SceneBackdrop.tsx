@@ -20,6 +20,34 @@ export function SafeImg(props: ImgHTMLAttributes<HTMLImageElement>) {
  * - Never auto-plays or loops; GSAP ScrollTrigger drives currentTime from scroll motion.
  * - Gracefully disappears if the .mp4 file is not yet placed in public/scenes/videos/.
  */
+const videoBlobCache = new Map<string, string>();
+let preloadQueue: Promise<void> = Promise.resolve();
+
+function loadVideoQueued(src: string): Promise<string> {
+  const cached = videoBlobCache.get(src);
+  if (cached) return Promise.resolve(cached);
+
+  const task = preloadQueue.then(async () => {
+    const existing = videoBlobCache.get(src);
+    if (existing) return existing;
+
+    const res = await fetch(src);
+    if (!res.ok) throw new Error(`Video not found: ${src}`);
+    const blob = await res.blob();
+    const objectUrl = URL.createObjectURL(blob);
+    videoBlobCache.set(src, objectUrl);
+    return objectUrl;
+  });
+
+  // Keep the queue moving even if one video file is missing
+  preloadQueue = task.then(
+    () => undefined,
+    () => undefined,
+  );
+
+  return task;
+}
+
 export function SafeVideo({
   src,
   poster,
@@ -30,17 +58,39 @@ export function SafeVideo({
   className?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const [blobUrl, setBlobUrl] = useState<string | null>(() => videoBlobCache.get(src) ?? null);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    let active = true;
+    const cached = videoBlobCache.get(src);
+    if (cached) {
+      setBlobUrl(cached);
+      setFailed(false);
+      return;
+    }
+
     setFailed(false);
     setReady(false);
+    setBlobUrl(null);
+
+    loadVideoQueued(src)
+      .then((url) => {
+        if (active) setBlobUrl(url);
+      })
+      .catch(() => {
+        if (active) setFailed(true);
+      });
+
+    return () => {
+      active = false;
+    };
   }, [src]);
 
   useEffect(() => {
     const video = ref.current;
-    if (!video || failed) return;
+    if (!video || !blobUrl || failed) return;
 
     video.muted = true;
     video.defaultMuted = true;
@@ -49,7 +99,7 @@ export function SafeVideo({
     if (video.readyState >= 2) {
       setReady(true);
     }
-  }, [failed, src]);
+  }, [blobUrl, failed]);
 
   if (failed) return null;
 
@@ -57,7 +107,7 @@ export function SafeVideo({
     <video
       ref={ref}
       data-scrub-video
-      src={src}
+      src={blobUrl ?? undefined}
       poster={poster}
       muted
       playsInline
